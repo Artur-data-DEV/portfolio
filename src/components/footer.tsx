@@ -6,19 +6,18 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="h-fit w-full bg-primary py-3 ">
+    <footer className="h-fit w-full bg-background border-t border-border py-2 ">
       <div className="flex flex-col items-center justify-center gap-1">
-        <p className="text-center text-sm text-foreground">
-          © Artur's Dev Portfólio {currentYear} - Todos os direitos reservados.
+        <p className="text-center text-xs text-muted-foreground">
+          © {currentYear} Artur Campos. Todos os direitos reservados.
         </p>
-        <span className="text-xs text-foreground">Produzido com Next.js</span>
         <Link
           href="https://nextjs.org/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground transition duration-300 hover:text-muted-foreground"
+          className="text-muted-foreground transition-colors duration-200 hover:text-foreground"
         >
-          <SiNextdotjs size={14} />
+          <SiNextdotjs size={12} />
         </Link>
       </div>
     </footer>

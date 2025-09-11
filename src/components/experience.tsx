@@ -1,6 +1,6 @@
-import { motion, useInView } from "framer-motion";
+import React, { memo } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { experiences } from "@/lib/data";
-import { useRef } from "react";
 import Image from "next/image";
 
 interface ExperienceItem {
@@ -21,21 +21,34 @@ interface ExperienceItem {
   };
 }
 
+const createContainerVariants = (reduced: boolean) => ({
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: reduced ? 0 : 0.15 },
+  },
+});
+
 const Experience = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const containerVariants = createContainerVariants(!!prefersReducedMotion);
   return (
     <div className="flex w-full flex-col justify-center" id="experience-div">
-      {/* EXPERIENCE TITLE */}
       <motion.h1
-        initial={{ x: "-300px" }}
-        animate={{ x: "0" }}
-        transition={{ delay: 0.2 }}
+        initial={{ x: prefersReducedMotion ? 0 : "-300px", opacity: 0 }}
+        whileInView={{ x: 0, opacity: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, ease: "easeOut", delay: 0.1 }}
         className="text-2xl font-bold"
       >
         EXPERIENCE
       </motion.h1>
-      {/* EXPERIENCE LIST */}
-      <div className="max-w-full">
-        {/* MAP EXPERIENCES */}
+      <motion.div
+        className="max-w-full"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         {experiences.map((experience, index) => (
           <ExperienceItem
             key={experience.id}
@@ -43,21 +56,28 @@ const Experience = () => {
             reverse={index % 2 === 0}
           />
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 };
 
-const ExperienceItem = ({ experience, reverse }: ExperienceItem) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref);
+const itemVariants = (reverse: boolean, reduced: boolean) => ({
+  hidden: { x: reduced ? 0 : reverse ? 300 : -300, opacity: 0 },
+  visible: {
+    x: 0,
+    opacity: 1,
+    transition: { duration: reduced ? 0.25 : 0.7, ease: "easeOut" },
+  },
+});
 
+const ExperienceItem = memo(({ experience, reverse }: ExperienceItem) => {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      ref={ref}
-      initial={{ x: reverse ? "300px" : "-300px", opacity: 0, decelerate: 2.5 }}
-      animate={isInView ? { x: "0", opacity: 1 } : {}}
-      transition={{ duration: 1.5, ease: "easeInOut" }}
+      variants={itemVariants(reverse, !!prefersReducedMotion)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.3 }}
       className={`flex h-auto w-full justify-stretch ${reverse ? "flex-row-reverse" : ""}`}
     >
       {/* LEFT */}
@@ -81,19 +101,19 @@ const ExperienceItem = ({ experience, reverse }: ExperienceItem) => {
       {/* RIGHT */}
       <div className="w-11/12">
         <div className={"p-1"}>
-          <div className="rounded-b-lg rounded-s-lg py-3 text-sm font-semibold text-secondary md:text-base">
+          <div className="rounded-b-lg rounded-s-lg py-3 text-sm font-semibold text-foreground md:text-base">
             {experience.title}
             {/* JOB COMPANY */}
-            <div className="w-fit rounded p-1 text-xs font-semibold text-accent sm:text-sm">
+            <div className="w-fit rounded p-1 text-xs font-semibold text-muted-foreground sm:text-sm">
               - {experience.company}
             </div>
           </div>
           {/* JOB DESC */}
-          <div className="pb-2 text-xs sm:text-sm">
+          <div className="pb-2 text-xs text-foreground/90 sm:text-sm">
             {experience.description}
           </div>
           {/* JOB DATE */}
-          <div className="text-xs font-semibold italic text-destructive sm:text-sm">
+          <div className="text-xs font-semibold italic text-primary sm:text-sm">
             Início: {experience.startDate} <br />
             Fim: {experience.endDate}
           </div>
@@ -102,6 +122,6 @@ const ExperienceItem = ({ experience, reverse }: ExperienceItem) => {
       </div>
     </motion.div>
   );
-};
+});
 
 export default Experience;

@@ -1,11 +1,6 @@
 import Image from "next/image";
 import Signature from "@/components/animated/animated-signature";
-import fork from "@/lordicons/fork.json";
-import puzzle from "@/lordicons/puzzle.json";
-import restApi from "@/lordicons/rest-api.json";
-import cmd from "@/lordicons/cmd.json";
-import webConference from "@/lordicons/web-conference.json";
-import itdev from "@/lordicons/itdev.json";
+import { Utensils, Puzzle, Server, Terminal, Video, Code } from "lucide-react";
 import BiographyItem from "@/components/biographyItem";
 import { calcularIdade } from "@/lib/utils";
 const Biography = () => {
@@ -24,35 +19,35 @@ const Biography = () => {
       </div>
       <div className="flex flex-col gap-5 px-1 text-lg text-current">
         <BiographyItem
-          icon={fork}
+          icon={<Utensils className="h-7 w-7" />}
           delay={5000}
           text={`Natural de Brasília, tenho ${calcularIdade(new Date("1999-09-29"))} anos e minha paixão pela tecnologia e pelo desenvolvimento de software me instigaram a me tornar um mestre na arte da programação!`}
           reverse={true}
         />
         <BiographyItem
-          icon={puzzle}
+          icon={<Puzzle className="h-7 w-7" />}
           delay={3500}
           text="Desde cedo, eu já demonstrava interesse genuíno em explorar o mundo da programação, alimentado pela curiosidade e determinação de aprender coisas novas e a inovar a partir delas."
         />
         <BiographyItem
-          icon={restApi}
+          icon={<Server className="h-7 w-7" />}
           delay={5000}
           text="Com uma formação sólida desenvolvimento de sistemas, me especializei no desenvolvimento de aplicativos web utilizando as tecnologias React e Node."
           reverse={true}
         />
         <BiographyItem
-          icon={cmd}
+          icon={<Terminal className="h-7 w-7" />}
           delay={5000}
           text="Creio que minha expertise em ambas as áreas me tornaram um profissional altamente qualificado, capaz de criar interfaces de usuário dinâmicas e eficientes, além de implementar servidores robustos e escaláveis."
         />
         <BiographyItem
-          icon={webConference}
+          icon={<Video className="h-7 w-7" />}
           delay={5000}
           text="Em minha jornada profissional, trabalhei em uma variedade de projetos desafiadores, onde pude aplicar meu conhecimento para criar soluções inovadoras e eficazes pra diversas empresas. Focado nos resultados e na capacidade de resolver problemas rapidamente, logo me tornei um atrativo para equipes de desenvolvimento ágeis."
           reverse={true}
         />
         <BiographyItem
-          icon={itdev}
+          icon={<Code className="h-7 w-7" />}
           delay={3500}
           text="Além de ser minha profissão, sou entusiasta da comunidade de tecnologia, participando ativamente de eventos, meetups e contribuindo para projetos de código aberto, sou conhecido por compartilhar conhecimento e colaborar com outros profissionais de TI. Estou sempre em busca de novos desafios e oportunidades de crescimento, enquanto continuo a aprimorar e expandir meu conhecimento em tecnologias emergentes."
         />

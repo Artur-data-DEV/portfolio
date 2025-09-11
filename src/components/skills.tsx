@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { motion, useAnimation, useInView } from "framer-motion";
+import React, { memo } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { IconType } from "react-icons";
 import {
   FaHtml5,
@@ -35,93 +35,69 @@ interface SkillIconsProps {
   text: string;
   color: string;
   link: string;
-  delay: number;
 }
 
+const createContainerVariants = (reduced: boolean) => ({
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: reduced ? 0 : 0.08,
+    },
+  },
+});
+
+const createItemVariants = (reduced: boolean) => ({
+  hidden: { opacity: 0, y: reduced ? 0 : 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: reduced
+      ? { duration: 0.2 }
+      : { type: "spring", duration: 0.6, bounce: 0.2 },
+  },
+});
+
 const Skills = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const containerVariants = createContainerVariants(!!prefersReducedMotion);
+  const itemVariants = createItemVariants(!!prefersReducedMotion);
+
   return (
     <div className="px-4 py-2">
       <motion.div
         className="grid grid-cols-3 gap-4 lg:grid-cols-4"
+        variants={containerVariants}
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
       >
-        {skills.map((skill, index) => (
-          <SkillIcon key={skill.id} {...skill} delay={index * 0.2} />
+        {skills.map((skill) => (
+          <SkillIcon key={skill.id} {...skill} itemVariants={itemVariants} prefersReducedMotion={!!prefersReducedMotion} />
         ))}
       </motion.div>
     </div>
   );
 };
 
-const SkillIcon = ({ icon, text, color, link, delay }: SkillIconsProps) => {
-  const controls = useAnimation();
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (isInView) {
-      controls.start({
-        y: 0,
-        opacity: 1,
-        transition: {
-          type: "spring",
-          duration: 1,
-          bounce: 0.3,
-          delay: delay,
-        },
-      });
-    } else {
-      controls.start({
-        y: 20,
-        opacity: 0,
-      });
-    }
-  }, [controls, isInView, delay]);
-
+const SkillIcon = memo(({ icon, text, color, link, itemVariants, prefersReducedMotion }: SkillIconsProps & { itemVariants: any; prefersReducedMotion: boolean }) => {
   return (
     <motion.div
-      ref={ref}
       className="flex flex-col items-center justify-center rounded-3xl bg-card p-4 shadow-md"
-      whileTap={{ scale: 0.9 }}
-      whileHover={{ scale: 1.1 }}
-      initial={{
-        opacity: 0,
-        y: 20,
-      }}
-      animate={controls}
-      variants={{
-        hidden: {
-          opacity: 0,
-          y: 20,
-        },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: {
-            type: "spring",
-            duration: 1,
-            bounce: 0.3,
-            delay: delay,
-          },
-        },
-      }}
+      whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+      whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
+      variants={itemVariants}
     >
       <Link href={link} target="_blank" rel="noopener noreferrer">
-        {icon({
-          size: 64,
-          color: color,
-        })}
+        <span className="text-foreground/90">
+          {icon({ size: 64 })}
+        </span>
       </Link>
-      <motion.p
-        className="text-center text-base font-semibold text-muted-foreground"
-        transition={{ delay: 0.3 }}
-      >
+      <motion.p className="text-center text-base font-semibold text-foreground">
         {text}
       </motion.p>
     </motion.div>
   );
-};
+});
 
 export default Skills;
 

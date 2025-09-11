@@ -1,12 +1,12 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Octokit } from "@octokit/rest";
 import { useSearchParams } from "next/navigation";
 import { FaFolderClosed, FaFolderOpen, FaGithub } from "react-icons/fa6";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import LoadingVortex from "@/components/animated/animated-loading"; // Adjust the path accordingly
 import { FaExternalLinkAlt } from "react-icons/fa";
+import { Octokit } from "@octokit/rest";
 
 const ProjectsPage = () => {
   const [projects, setProjects] = useState<
@@ -39,21 +39,24 @@ const ProjectsPage = () => {
           per_page: 100,
         });
 
-        const filteredAndSortedProjects = response.data
-          .filter((project: any) => project.description) // Filter projects with description
+        type Repo = (typeof response.data)[number];
+        const repos: Repo[] = response.data as Repo[];
+
+        const filteredAndSortedProjects = repos
+          .filter((project) => !!project.description)
           .sort(
-            (a: any, b: any) =>
-              new Date(b.updated_at).getTime() -
-              new Date(a.updated_at).getTime(),
-          ) // Sort by updated_at
-          .map((project: any) => ({
+            (a, b) =>
+              new Date(b.updated_at ?? 0).getTime() -
+              new Date(a.updated_at ?? 0).getTime(),
+          )
+          .map((project) => ({
             id: project.id,
             name: project.name,
-            description: project.description,
-            updated_at: project.updated_at,
+            description: project.description ?? "",
+            updated_at: project.updated_at ?? new Date().toISOString(),
             html_url: project.html_url,
-            topics: project.topics, // Include URL for the repository
-            homepage: project.homepage,
+            topics: project.topics ?? [],
+            homepage: project.homepage ?? "",
           }));
 
         setProjects(filteredAndSortedProjects);
@@ -133,7 +136,7 @@ const ProjectsPage = () => {
                   Tags:
                 </motion.span>
               )}
-              {project.topics.map((topic): any => {
+              {project.topics.map((topic: string) => {
                 return (
                   <div
                     className="h-min items-center rounded-xl border border-muted bg-card px-2 pb-[2px] "

@@ -7,10 +7,9 @@ import { useEffect, useState } from "react";
 
 const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
   const pathName = usePathname();
-  const [isReady, setIsReady] = useState(false);
+  const [isReady, setIsReady] = useState(true);
 
   useEffect(() => {
-    setIsReady(true);
     if (pathName === "/about") {
       window.scrollTo(0, 0);
     }
@@ -18,9 +17,7 @@ const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <AnimatePresence data-testid="animate-presence">
-      {!isReady ? (
-        <Loading />
-      ) : (
+      {isReady ? (
         <>
           <motion.div
             initial={{ opacity: 0 }}
@@ -33,6 +30,8 @@ const TransitionProvider = ({ children }: { children: React.ReactNode }) => {
           </motion.div>
           <HireMe />
         </>
+      ) : (
+        <Loading />
       )}
     </AnimatePresence>
   );

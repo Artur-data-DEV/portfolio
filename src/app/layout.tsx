@@ -25,18 +25,22 @@ export default function RootLayout({
     <html lang="pt-BR" suppressHydrationWarning className="overflow-x-hidden ">
       <body className={`${montserrat.variable} font-sans`}>
         <ThemeProvider
-          attribute="class"
+          attribute="data-theme"
           data-testid="theme-provider"
           defaultTheme="light"
           enableSystem
           enableColorScheme
           themes={[
             "light",
-            "dark-classic",
-            "tangerine",
-            "dark-tangerine",
-            "mint",
-            "dark-mint",
+            "dark",
+            "blue",
+            "red",
+            "orange",
+            "green",
+            "purple",
+            "teal",
+            "rose",
+            "amber",
           ]}
         >
           <CustomLayout>

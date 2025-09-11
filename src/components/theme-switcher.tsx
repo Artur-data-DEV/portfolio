@@ -7,12 +7,16 @@ import { VscColorMode } from "react-icons/vsc";
 
 const ThemeSwitcher = ({ className }: { className?: string }) => {
   const themeMapping: Record<string, string> = {
-    light: "Light Mode",
-    "dark-classic": "Dark Mode",
-    tangerine: "Sunset Orange",
-    "dark-tangerine": "Midnight Orange",
-    mint: "Fresh Mint",
-    "dark-mint": "Deep Forest",
+    light: "Light",
+    dark: "Dark",
+    blue: "Blue",
+    red: "Red",
+    orange: "Orange",
+    green: "Green",
+    purple: "Purple",
+    teal: "Teal",
+    rose: "Rose",
+    amber: "Amber",
   };
   const { theme, setTheme } = useTheme();
   const [isOpen, setIsOpen] = useState(false);
@@ -54,7 +58,7 @@ const ThemeSwitcher = ({ className }: { className?: string }) => {
         onClick={toggleDropdown}
         aria-haspopup="true"
         aria-expanded={isOpen ? "true" : "false"}
-        className="hover:bg-rainbow rounded-full"
+        className="rounded-full"
       >
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
@@ -69,7 +73,7 @@ const ThemeSwitcher = ({ className }: { className?: string }) => {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.9 }}
           transition={{ duration: 0.2 }}
-          className="absolute right-1 top-16 z-[999] mt-3 w-48 origin-top-right rounded-md shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+          className="absolute right-1 top-12 z-[999] mt-3 w-40 origin-top-right rounded-md bg-popover shadow-lg ring-1 ring-border focus:outline-none"
           role="menu"
           aria-orientation="vertical"
           aria-labelledby="options-menu"
@@ -81,33 +85,14 @@ const ThemeSwitcher = ({ className }: { className?: string }) => {
                 onClick={() => changeTheme(key)}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className={`relative block w-full px-4 py-2 text-left text-sm transition-colors duration-200 ${
+                className={`relative block w-full px-3 py-2 text-left text-sm transition-colors duration-200 ${
                   theme === key
-                    ? "border border-primary bg-primary text-primary-foreground"
-                    : "bg-card text-accent"
+                    ? "bg-accent text-foreground"
+                    : "bg-card text-muted-foreground"
                 }`}
                 role="menuitem"
               >
                 <span className="text-current">{value}</span>
-                <div className="absolute left-0 top-0 z-0 h-full w-full bg-gradient-to-r from-primary to-primary-foreground opacity-20"></div>
-                <div className="absolute left-0 top-0 z-10 flex h-full w-full items-center justify-end pr-4 text-primary-foreground">
-                  {theme === key && (
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      width="24"
-                      height="24"
-                      className="h-4 w-4"
-                    >
-                      <path
-                        fill="none"
-                        stroke="primary"
-                        strokeWidth="2"
-                        d="M3 3l18 18M21 3L3 21"
-                      />
-                    </svg>
-                  )}
-                </div>
               </motion.button>
             ))}
           </div>

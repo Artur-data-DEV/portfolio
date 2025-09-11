@@ -1,10 +1,14 @@
 "use client"
 import { motion, useInView, useScroll } from "framer-motion";
 import { MutableRefObject, useRef } from "react";
-import Brain from "@/components/animated/animated-brain";
-import Experience from "@/components/experience";
-import Skills from "@/components/skills";
-import Biography from "@/components/biography";
+import dynamic from "next/dynamic";
+
+const Brain = dynamic(() => import("@/components/animated/animated-brain"), {
+  ssr: false,
+});
+const Experience = dynamic(() => import("@/components/experience"));
+const Skills = dynamic(() => import("@/components/skills"));
+const Biography = dynamic(() => import("@/components/biography"));
 
 const AboutPage = () => {
   const containerRef: MutableRefObject<HTMLDivElement | null> =
@@ -43,13 +47,13 @@ const AboutPage = () => {
       className="h-screen w-screen"
       initial={{ y: "-200vh" }}
       animate={{ y: "0%" }}
-      transition={{ duration: 1 }}
+      transition={{ duration: 0.5 }}
     >
       <div
         className="flex h-full overflow-x-hidden overflow-y-scroll lg:flex"
         ref={containerRef}
       >
-        <div className="flex flex-col gap-24 space-y-96 p-4 md:gap-32 lg:w-2/3 lg:pr-0 xl:w-1/2 xl:gap-64 ">
+        <div className="flex flex-col gap-16 space-y-64 p-4 md:gap-24 lg:w-2/3 lg:pr-0 xl:w-1/2 xl:gap-48 ">
           <div className="flex flex-col justify-center gap-12">
             <Biography />
             <motion.svg
@@ -140,13 +144,13 @@ const AboutPage = () => {
           </div>
         </div>
         <motion.div
-          style={{ width: "50%", height: "100vh" }}
+          style={{ width: "40%", height: "100vh" }}
           initial={{ x: "-50%", opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="sticky top-0 hidden lg:block w-1/2 overflow-hidden"
+          transition={{ duration: 0.4, ease: "easeInOut" }}
+          className="sticky top-0 hidden lg:block w-2/5 overflow-hidden"
         >
-          <div className={"h-full w-full"}>
+          <div className={"h-full w-full max-w-[520px] mx-auto"}>
             <Brain scrollYProgress={scrollYProgress} />
           </div>
         </motion.div>

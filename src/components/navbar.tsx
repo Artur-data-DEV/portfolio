@@ -102,14 +102,14 @@ const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-40">
-      <div className="h-full w-screen items-center justify-between bg-primary px-4 py-4 font-medium ">
+      <div className="h-2 w-screen items-center justify-between bg-background/80 backdrop-blur px-4 py-2 font-medium ">
         <div className="flex w-full items-center justify-between">
-          <nav className="mx-3 hidden space-x-1 text-foreground  sm:flex sm:space-x-3 ">
+          <nav className="mx-3 hidden space-x-1 text-foreground sm:flex sm:space-x-3 ">
             {navLinks.map((link) => (
               <CustomLink key={link.href} href={link.href} title={link.title} />
             ))}
           </nav>
-          <div className="absolute left-1/2 top-2 z-30 -translate-x-1/2 transform items-center justify-center space-x-3 self-center sm:static sm:-ml-10 sm:translate-x-0 md:mr-16">
+          <div className="absolute left-1/2 top-1 z-30 -translate-x-1/2 transform items-center justify-center space-x-3 self-center sm:static sm:-ml-10 sm:translate-x-0 md:mr-16">
             <Logo />
           </div>
           <div className="flex items-center space-x-6 ">
@@ -128,10 +128,10 @@ const Navbar = () => {
                 </motion.a>
               ))}
             </div>
-            <ThemeSwitcher className="hidden pr-4 text-foreground sm:flex" />
+            <ThemeSwitcher className="hidden pr-2 text-foreground sm:flex" />
           </div>
           <motion.button
-            className="pr-4 text-foreground sm:hidden"
+            className="pr-2 text-foreground sm:hidden"
             onClick={toggleNavbar}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -142,7 +142,7 @@ const Navbar = () => {
         {isOpen && (
           <motion.nav
             ref={navRef}
-            className={`  fixed bottom-0 left-0 top-0 z-50 h-screen w-64 rounded-r-lg border-r-2 border-current bg-background p-4 text-primary-foreground md:hidden ${
+            className={`fixed bottom-0 left-0 top-0 z-50 h-screen w-64 rounded-r-lg border-r bg-card p-4 text-foreground md:hidden ${
               isOpen ? "translate-x-0" : "-translate-x-full"
             }`}
             animate={"open"}
@@ -156,12 +156,12 @@ const Navbar = () => {
               animate="visible"
               variants={navList}
             >
-              <h2 className="self-center text-xl text-primary">Menu</h2>
+              <h2 className="self-center text-sm text-muted-foreground">Menu</h2>
               {navLinks.map((link) => (
                 <motion.li
                   key={link.title}
                   variants={navItem}
-                  className={"w-fit py-2"}
+                  className={"w-fit py-1"}
                   onClick={() => setIsOpen(false)}
                 >
                   <CustomLink
@@ -176,7 +176,7 @@ const Navbar = () => {
           </motion.nav>
         )}
       </div>
-      <hr className="w-full border-black" />
+      <hr className="w-full border-border" />
     </header>
   );
 };
