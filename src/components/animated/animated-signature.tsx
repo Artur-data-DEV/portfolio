@@ -49,7 +49,7 @@ const Signature = () => {
         >
           {paths.map((path, index) => (
             <motion.path
-              key={path.id}
+              key={`${path.id || "path"}-${index}`}
               className="autograph__path"
               d={path.getAttribute("d") as string}
               initial="hidden"

@@ -16,6 +16,8 @@
   --popover-foreground: oklch(0.24 0 0);
   --primary: oklch(0.55 0.02 250);
   --primary-foreground: oklch(0.99 0 0);
+  --brand: oklch(0.62 0.13 250);
+  --brand-foreground: oklch(0.15 0 0);
   --secondary: oklch(0.96 0 0);
   --secondary-foreground: oklch(0.3 0 0);
   --muted: oklch(0.95 0 0);
@@ -41,6 +43,8 @@
   --popover-foreground: oklch(0.97 0 0);
   --primary: oklch(0.8 0.02 250);
   --primary-foreground: oklch(0.15 0 0);
+  --brand: oklch(0.78 0.12 250);
+  --brand-foreground: oklch(0.14 0 0);
   --secondary: oklch(0.26 0 0);
   --secondary-foreground: oklch(0.97 0 0);
   --muted: oklch(0.26 0 0);
@@ -60,6 +64,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --accent: oklch(0.96 0.03 250);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.64 0.18 250);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="red"] {
@@ -67,6 +73,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --accent: oklch(0.96 0.03 25);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.68 0.27 25);
+  --brand-foreground: oklch(0.14 0 0);
 }
 
 [data-theme="orange"] {
@@ -74,6 +82,8 @@
   --primary-foreground: oklch(0.15 0 0);
   --accent: oklch(0.96 0.04 70);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.78 0.22 70);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="green"] {
@@ -81,6 +91,8 @@
   --primary-foreground: oklch(0.15 0 0);
   --accent: oklch(0.96 0.04 150);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.74 0.2 150);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="purple"] {
@@ -88,6 +100,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --accent: oklch(0.96 0.03 300);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.66 0.18 300);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="teal"] {
@@ -95,6 +109,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --accent: oklch(0.96 0.03 210);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.72 0.16 210);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="rose"] {
@@ -102,6 +118,8 @@
   --primary-foreground: oklch(0.99 0 0);
   --accent: oklch(0.96 0.04 10);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.72 0.26 10);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 [data-theme="amber"] {
@@ -109,6 +127,8 @@
   --primary-foreground: oklch(0.15 0 0);
   --accent: oklch(0.96 0.04 80);
   --accent-foreground: oklch(0.24 0 0);
+  --brand: oklch(0.85 0.2 80);
+  --brand-foreground: oklch(0.15 0 0);
 }
 
 /* Mapeamento para Tailwind usar */
@@ -121,6 +141,8 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

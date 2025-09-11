@@ -82,13 +82,13 @@ const Skills = () => {
 const SkillIcon = memo(({ icon, text, color, link, itemVariants, prefersReducedMotion }: SkillIconsProps & { itemVariants: any; prefersReducedMotion: boolean }) => {
   return (
     <motion.div
-      className="flex flex-col items-center justify-center rounded-3xl bg-card p-4 shadow-md"
+      className="group flex flex-col items-center justify-center rounded-3xl bg-card p-4 shadow-md border border-border hover:border-brand transition-colors"
       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
       whileHover={prefersReducedMotion ? undefined : { scale: 1.04 }}
       variants={itemVariants}
     >
-      <Link href={link} target="_blank" rel="noopener noreferrer">
-        <span className="text-foreground/90">
+      <Link href={link} target="_blank" rel="noopener noreferrer" className="text-current">
+        <span className="text-brand transition-colors group-hover:text-brand">
           {icon({ size: 64 })}
         </span>
       </Link>

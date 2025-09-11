@@ -53,7 +53,7 @@ const Home = () => {
   }, []);
 
   return (
-    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-primary-foreground px-4 text-current sm:max-w-[1000px] sm:px-8 lg:max-w-[1200px] lg:flex-row xl:max-w-[1500px] 2xl:max-w-[2000px]">
+    <main className="flex min-h-screen w-full flex-col items-center justify-center bg-primary-foreground px-4 text-current  sm:px-8  lg:flex-row  2">
       <AnimatedMotionComponent
         className={"h-full w-[40vw] sm:h-auto lg:w-1/3"}
         tag="div"

@@ -10,7 +10,7 @@ const Logo = () => {
     <div className="flex items-center justify-center">
       <MotionLink
         href="/"
-        className="z-999 flex h-16 w-16 items-center justify-center rounded-full bg-current text-2xl font-bold text-slate-950"
+        className="z-999 flex h-14 w-14 items-center justify-center rounded-full bg-current text-2xl font-bold text-slate-950"
         whileHover={{
           scale: 1.3,
           backgroundColor: [
